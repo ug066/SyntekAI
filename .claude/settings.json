@@ -1,7 +1,45 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --turbopack --import-alias \"@/*\" --use-npm --yes)"
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --turbopack --import-alias \"@/*\" --use-npm --yes)",
+      "Bash(cp \"c:/Users/Usama Gilani/Downloads/Syntek-Ai-Logo.webp\" \"c:/Users/Usama Gilani/Desktop/official-syntekai/public/Syntek-Ai-Logo.webp\" && ls \"c:/Users/Usama Gilani/Desktop/official-syntekai/public/\" && cat \"c:/Users/Usama Gilani/Desktop/official-syntekai/package.json\")",
+      "Bash(cd \"c:/Users/Usama Gilani/Desktop/official-syntekai\" && rm -f public/file.svg public/globe.svg public/next.svg public/vercel.svg public/window.svg src/app/favicon.ico && ls public src/app)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" --retry 15 --retry-delay 2 --retry-all-errors http://localhost:3001/)",
+      "Bash(curl -s http://localhost:3001/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3001/)",
+      "Bash(npm i *)",
+      "Bash(node -e \"require\\('sharp'\\)\\('public/Syntek-Ai-Logo.webp'\\).metadata\\(\\).then\\(m=>console.log\\(JSON.stringify\\(m\\)\\)\\)\")",
+      "Bash(node -e \"require\\('sharp'\\)\\('public/Syntek-Ai-Logo.webp'\\).toFile\\('logo-preview.png'\\).then\\(\\(\\)=>console.log\\('preview saved'\\)\\)\")",
+      "Bash(node extract-icon.cjs)",
+      "WebFetch(domain:pin.it)",
+      "WebFetch(domain:api.pinterest.com)",
+      "WebFetch(domain:www.pinterest.com)",
+      "WebFetch(domain:mixkit.co)",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\" \"https://mixkit.co/free-stock-video/trading/\")",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\" \"https://mixkit.co/free-stock-video/trading-indicators-flying-26748/\")",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\" \"https://mixkit.co/free-stock-video/stock-market-indicators-3d-render-26758/\")",
+      "Bash(curl -sI \"https://assets.mixkit.co/videos/26748/26748-720.mp4\")",
+      "Bash(curl -sI \"https://assets.mixkit.co/videos/26758/26758-720.mp4\")",
+      "Bash(curl -sI \"https://assets.mixkit.co/videos/30873/30873-720.mp4\")",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\" -o public/hero-video.mp4 \"https://assets.mixkit.co/videos/26758/26758-720.mp4\")",
+      "Bash(curl -s -o /dev/null -w \"video serve: %{http_code}\\\\n\" http://localhost:3001/hero-video.mp4)",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0 Safari/537.36\" \"https://www.pinterest.com/pin/551761391873741672/\" -o /tmp/pin-page.html)",
+      "Bash(curl -sI -A \"Mozilla/5.0\" \"https://v1.pinimg.com/videos/iht/expMp4/99/45/d6/9945d6cde8d97ff36ccd11b1e281ea2a_720w.mp4\")",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0 Safari/537.36\" -o public/hero-video.mp4 \"https://v1.pinimg.com/videos/iht/expMp4/99/45/d6/9945d6cde8d97ff36ccd11b1e281ea2a_720w.mp4\")",
+      "Bash(curl -s -A \"Mozilla/5.0\" -o public/hero-poster.jpg \"https://i.pinimg.com/videos/thumbnails/originals/99/45/d6/9945d6cde8d97ff36ccd11b1e281ea2a.0000000.jpg\")",
+      "Bash(curl -s -o /dev/null -w \"poster: %{http_code}\\\\n\" http://localhost:3001/hero-poster.jpg)",
+      "Bash(ffmpeg -version)",
+      "Bash(where magick *)",
+      "Bash(node extract-frames.cjs)",
+      "Bash(node analyze-frame.cjs frames/f1.png)",
+      "Bash(node analyze-frame.cjs frames/f2.png)",
+      "Bash(curl -s -o /dev/null -w \"site: %{http_code}\\\\n\" http://localhost:3001/)",
+      "Bash(gh auth *)",
+      "Bash(vercel --version)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Usama Gilani\\Downloads",
+      "c:\\Users\\Usama Gilani\\Desktop\\official-syntekai\\public"
     ]
   }
 }
