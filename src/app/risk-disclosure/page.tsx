@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Risk Disclosure",
   description:
     "Understand the real risks of trading before you start. Syntek AI risk disclosure covers market risk, AI limitations, virtual trading, and why no one can guarantee profits.",
-  alternates: { canonical: "https://syntekai.com/risk-disclosure" },
+  alternates: { canonical: "https://official-syntekai.com/risk-disclosure" },
   robots: { index: true, follow: true },
 };
 

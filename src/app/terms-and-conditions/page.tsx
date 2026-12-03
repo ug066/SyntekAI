@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Terms And Conditions",
   description:
     "Read the terms and conditions for using Syntek AI, the AI trading platform. Clear rules on accounts, acceptable use, disclaimers, and your responsibilities.",
-  alternates: { canonical: "https://syntekai.com/terms-and-conditions" },
+  alternates: { canonical: "https://official-syntekai.com/terms-and-conditions" },
   robots: { index: true, follow: true },
 };
 

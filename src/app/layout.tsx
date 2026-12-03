@@ -18,7 +18,7 @@ const siteDescription =
   "Syntek AI gives you seven trading tools in one place. Analyze markets with AI, practice with virtual funds, build and backtest strategies, and manage risk before you trade real money.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://syntekai.com"),
+  metadataBase: new URL("https://official-syntekai.com"),
   title: {
     default: siteTitle,
     template: "%s | Syntek AI",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://syntekai.com",
+    url: "https://official-syntekai.com",
     siteName: "Syntek AI",
     title: siteTitle,
     description: siteDescription,
@@ -79,8 +79,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Syntek AI",
-  url: "https://syntekai.com",
-  logo: "https://syntekai.com/Syntek-Ai-Logo.webp",
+  url: "https://official-syntekai.com",
+  logo: "https://official-syntekai.com/Syntek-Ai-Logo.webp",
   description: siteDescription,
   sameAs: ["https://x.com/syntekai", "https://linkedin.com/company/syntekai"],
 };

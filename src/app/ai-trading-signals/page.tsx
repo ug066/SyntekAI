@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "Syntek AI",
     "trade ideas AI",
   ],
-  alternates: { canonical: "https://syntekai.com/ai-trading-signals" },
+  alternates: { canonical: "https://official-syntekai.com/ai-trading-signals" },
 };
 
 const whatYouGet = [

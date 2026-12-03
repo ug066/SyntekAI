@@ -17,7 +17,7 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((r) => ({
-    url: `https://syntekai.com${r.path}`,
+    url: `https://official-syntekai.com${r.path}`,
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: r.priority,

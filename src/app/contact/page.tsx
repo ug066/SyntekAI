@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Get in touch with Syntek AI. Leave your details and our team will contact you to set up your free account.",
-  alternates: { canonical: "https://syntekai.com/contact" },
+  alternates: { canonical: "https://official-syntekai.com/contact" },
 };
 
 export default function ContactPage() {

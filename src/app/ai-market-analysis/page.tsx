@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "crypto market analysis AI",
     "stock market analysis tools",
   ],
-  alternates: { canonical: "https://syntekai.com/ai-market-analysis" },
+  alternates: { canonical: "https://official-syntekai.com/ai-market-analysis" },
 };
 
 const whatItDoes = [

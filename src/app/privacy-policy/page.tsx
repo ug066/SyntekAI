@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Read the Syntek AI privacy policy. We explain what data we collect, how we use it, and the rights you have over your information.",
-  alternates: { canonical: "https://syntekai.com/privacy-policy" },
+  alternates: { canonical: "https://official-syntekai.com/privacy-policy" },
   robots: { index: true, follow: true },
 };
 

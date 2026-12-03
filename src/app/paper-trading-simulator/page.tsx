@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "demo trading account",
     "Syntek AI",
   ],
-  alternates: { canonical: "https://syntekai.com/paper-trading-simulator" },
+  alternates: { canonical: "https://official-syntekai.com/paper-trading-simulator" },
 };
 
 const whatYouGet = [

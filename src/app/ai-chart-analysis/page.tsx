@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "candlestick pattern analysis",
     "support and resistance levels",
   ],
-  alternates: { canonical: "https://syntekai.com/ai-chart-analysis" },
+  alternates: { canonical: "https://official-syntekai.com/ai-chart-analysis" },
 };
 
 const whatItDoes = [

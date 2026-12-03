@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://syntekai.com/sitemap.xml",
+    sitemap: "https://official-syntekai.com/sitemap.xml",
   };
 }

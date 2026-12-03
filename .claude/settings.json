@@ -53,7 +53,13 @@
       "Bash(curl -s -o /dev/null -w \"sitemap: %{http_code}\\\\n\" \"https://official-syntekai-rho.vercel.app/sitemap.xml\")",
       "Bash(curl -s -o /dev/null -w \"video: %{http_code}\\\\n\" \"https://official-syntekai-rho.vercel.app/hero-video.mp4\")",
       "Bash(vercel projects *)",
-      "Bash(vercel remove *)"
+      "Bash(vercel remove *)",
+      "Bash(vercel teams *)",
+      "Bash(vercel login *)",
+      "Bash(curl -s \"https://official-syntekai-azure.vercel.app\")",
+      "Bash(curl -s -o /dev/null -w \"home: %{http_code}\\\\n\" \"https://official-syntekai-azure.vercel.app/\")",
+      "Bash(curl -s -o /dev/null -w \"sitemap: %{http_code}\\\\n\" \"https://official-syntekai-azure.vercel.app/sitemap.xml\")",
+      "Bash(curl -s -o /dev/null -w \"contact: %{http_code}\\\\n\" \"https://official-syntekai-azure.vercel.app/contact\")"
     ],
     "additionalDirectories": [
       "c:\\Users\\Usama Gilani\\Downloads",

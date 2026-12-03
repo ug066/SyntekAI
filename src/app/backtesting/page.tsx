@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "Syntek AI",
     "trading strategy testing",
   ],
-  alternates: { canonical: "https://syntekai.com/backtesting" },
+  alternates: { canonical: "https://official-syntekai.com/backtesting" },
 };
 
 

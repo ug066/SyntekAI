@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "Syntek AI",
     "capital protection trading",
   ],
-  alternates: { canonical: "https://syntekai.com/risk-management" },
+  alternates: { canonical: "https://official-syntekai.com/risk-management" },
 };
 
 const whatYouGet = [

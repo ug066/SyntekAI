@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "Syntek AI",
     "strategy backtesting",
   ],
-  alternates: { canonical: "https://syntekai.com/strategy-builder" },
+  alternates: { canonical: "https://official-syntekai.com/strategy-builder" },
 };
 
 const whatItDoes = [
