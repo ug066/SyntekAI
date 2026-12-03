@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import IsoBoard from "@/components/IsoBoard";
 import ToolsStrip from "@/components/ToolsStrip";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
@@ -21,40 +22,6 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://syntekai.com/paper-trading-simulator" },
 };
-
-const stats = [
-  { label: "Virtual Balance", value: "$100,000", tone: "text-signal" },
-  { label: "Open Positions", value: "2", tone: "text-white" },
-  { label: "Trades This Week", value: "14", tone: "text-white" },
-  { label: "Practice Streak", value: "9 Days", tone: "text-signal" },
-];
-
-function PracticeVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[480px] rounded-3xl border border-white/10 bg-brand-950/60 p-7 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-9" aria-hidden="true">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-signal animate-pulse-soft" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Practice Account</span>
-        </div>
-        <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60">
-          Virtual Funds
-        </span>
-      </div>
-      <div className="mt-7 grid grid-cols-2 gap-4">
-        {stats.map((s, i) => (
-          <div key={s.label} className="animate-rise rounded-2xl border border-white/10 bg-white/[0.04] p-5" style={{ animationDelay: `${250 + i * 140}ms` }}>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">{s.label}</p>
-            <p className={`mt-2 text-xl font-bold sm:text-2xl ${s.tone}`}>{s.value}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-7 rounded-2xl bg-signal/10 px-5 py-4 text-xs leading-relaxed text-signal">
-        No real money involved. Every win teaches, every mistake is free.
-      </p>
-    </div>
-  );
-}
 
 const whatYouGet = [
   "A virtual balance to trade with from day one",
@@ -128,24 +95,39 @@ export default function PaperTradingPage() {
         title="Paper Trading Simulator"
         sub="Practice with virtual funds in realistic market conditions. Make every beginner mistake on fake money, so your real account never has to."
         ctaText="Start Practicing Free"
-        ctaHref="/#start"
+        ctaHref="/#signup"
         secondaryText="See All Tools"
         secondaryHref="/#features"
-        visual={<PracticeVisual />}
+        visual={
+          <IsoBoard
+            eager
+            size="lg"
+            title="$0"
+            sub="VIRTUAL"
+            nodes={[
+          { label: "Virtual Funds" },
+          { label: "Buy BTC" },
+          { label: "Sell ETH" },
+          { label: "Practice P&L" },
+          { label: "Real Risk", value: "None" },
+          { label: "Simulated Market" },
+            ]}
+          />
+        }
       />
       <ToolsStrip active="/paper-trading-simulator" />
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="eyebrow text-brand-600">
+            <p className="eyebrow text-signal">
               <span className="h-px w-8 bg-brand-600" />
               What You Get
             </p>
             <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               A Full Trading Setup, Minus The Risk
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-brand-900/70">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65">
               Pilots train in simulators before flying passengers. Traders deserve the same treatment, and Syntek AI
               gives it to you for free.
             </p>
@@ -153,11 +135,11 @@ export default function PaperTradingPage() {
           <Reveal delay={120}>
             <ul className="space-y-6">
               {whatYouGet.map((item) => (
-                <li key={item} className="flex items-start gap-4 border-t border-brand-900/10 pt-6 first:border-t-0 first:pt-0">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600/10 text-brand-600">
+                <li key={item} className="flex items-start gap-4 border-t border-white/10 pt-6 first:border-t-0 first:pt-0">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-brand-600 bg-brand-600/15 text-white">
                     <IconCheck className="h-3.5 w-3.5" />
                   </span>
-                  <span className="text-sm leading-relaxed text-brand-900/75 sm:text-base">{item}</span>
+                  <span className="text-sm leading-relaxed text-white/70 sm:text-base">{item}</span>
                 </li>
               ))}
             </ul>
@@ -165,11 +147,11 @@ export default function PaperTradingPage() {
         </div>
       </section>
 
-      <section className="bg-brand-50 py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow justify-center text-brand-600">
+              <p className="eyebrow justify-center text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 How It Works
               </p>
@@ -179,7 +161,7 @@ export default function PaperTradingPage() {
             </div>
           </Reveal>
           <div className="relative mx-auto mt-14 max-w-3xl">
-            <div className="absolute bottom-8 left-7 top-8 w-px bg-brand-900/10 sm:left-1/2" aria-hidden="true" />
+            <div className="absolute bottom-8 left-7 top-8 w-px bg-white/10 sm:left-1/2" aria-hidden="true" />
             <div className="space-y-10">
               {steps.map((s, i) => (
                 <Reveal key={s.n} delay={i * 100}>
@@ -189,7 +171,7 @@ export default function PaperTradingPage() {
                     </span>
                     <div className={`sm:w-1/2 ${i % 2 === 1 ? "sm:pr-14 sm:text-right" : "sm:pl-14"}`}>
                       <h3 className="text-lg font-bold">{s.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-brand-900/65">{s.text}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-white/60">{s.text}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -199,11 +181,11 @@ export default function PaperTradingPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="max-w-2xl">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Why Practice First
               </p>
@@ -221,15 +203,15 @@ export default function PaperTradingPage() {
                   </span>
                   <div>
                     <h3 className="text-lg font-bold">{b.title}</h3>
-                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-brand-900/65 sm:text-base">{b.text}</p>
+                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">{b.text}</p>
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal delay={200}>
-            <div className="mt-14 border-t border-brand-900/10 pt-8">
-              <Link href="/strategy-builder" className="group inline-flex items-center gap-3 text-sm font-bold text-brand-700 transition-colors hover:text-brand-600">
+            <div className="mt-14 border-t border-white/10 pt-8">
+              <Link href="/strategy-builder" className="group inline-flex items-center gap-3 text-sm font-bold text-signal transition-colors hover:text-white">
                 Next tool: Strategy Builder
                 <IconArrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
@@ -238,11 +220,11 @@ export default function PaperTradingPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Quick Answers
               </p>

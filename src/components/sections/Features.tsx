@@ -53,61 +53,52 @@ const features = [
   },
 ];
 
-const tagColors: Record<string, string> = {
-  Analysis: "bg-brand-600/10 text-brand-700",
-  Practice: "bg-signal/25 text-brand-800",
-  Planning: "bg-brand-600/10 text-brand-700",
-  Signals: "bg-red-400/15 text-red-600",
-  Testing: "bg-sky-400/15 text-sky-700",
-};
-
 export default function Features() {
   return (
-    <section id="features" className="scroll-mt-20 bg-white py-24 text-brand-950 lg:py-32">
-      <div className="container-x">
+    <section id="features" className="relative scroll-mt-20 border-t border-white/10 bg-ink py-24 lg:py-32">
+      <div className="container-x relative">
         <Reveal>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
+                <span className="pad" />
                 <span className="h-px w-8 bg-brand-600" />
                 The Toolkit
               </p>
-              <h2 className="mt-5 max-w-xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl xl:text-5xl">
+              <h2 className="mt-5 max-w-xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl xl:text-5xl">
                 Seven Tools That Work Together
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-brand-900/65 md:text-base">
+            <p className="max-w-sm text-sm leading-relaxed text-white/60 md:text-base">
               Every tool answers the same question: what is the market telling you, and what should you do about it?
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-16">
+        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {features.map((f, i) => (
-            <Reveal key={f.n} delay={Math.min(i * 60, 240)}>
-              <Link
-                href={f.href}
-                className={`group grid items-center gap-6 border-t border-brand-900/10 py-8 transition-all duration-300 hover:bg-brand-50 lg:grid-cols-[110px_1fr_auto] lg:gap-10 lg:px-6 lg:hover:px-8 ${
-                  i === features.length - 1 ? "border-b" : ""
-                }`}
-              >
-                <span className="text-6xl font-extrabold leading-none text-outline-brand transition-colors duration-300 group-hover:text-brand-600 lg:text-7xl">
-                  {f.n}
-                </span>
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-xl font-bold transition-colors duration-300 group-hover:text-brand-600 sm:text-2xl">
-                      {f.title}
-                    </h3>
-                    <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${tagColors[f.tag]}`}>
-                      {f.tag}
-                    </span>
-                  </div>
-                  <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-brand-900/65 sm:text-base">{f.text}</p>
+            <Reveal
+              key={f.n}
+              delay={Math.min((i % 3) * 80, 240)}
+              className={i === features.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""}
+            >
+              <Link href={f.href} className="chip-card group flex h-full flex-col p-7 sm:p-8">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-brand-600 bg-brand-600/15 text-sm font-bold text-white transition-colors duration-300 group-hover:bg-brand-600">
+                    {f.n}
+                  </span>
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
+                    {f.tag}
+                  </span>
                 </div>
-                <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-full border border-brand-900/15 text-brand-800 transition-all duration-300 group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white lg:grid">
-                  →
-                </span>
+                <div className="mt-8">
+                  <h3 className="text-xl font-bold text-white sm:text-2xl">{f.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/60">{f.text}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-signal">
+                    Explore
+                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  </span>
+                </div>
               </Link>
             </Reveal>
           ))}

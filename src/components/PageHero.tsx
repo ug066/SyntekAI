@@ -24,20 +24,13 @@ export default function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden bg-ink">
-      <div className="absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-signal/10 blur-[130px]" aria-hidden="true" />
-      <div className="absolute bottom-0 -left-32 h-[360px] w-[360px] rounded-full bg-brand-600/35 blur-[130px]" aria-hidden="true" />
+      <div className="pcb-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
 
       <div className="container-x relative grid items-center gap-12 pb-16 pt-36 lg:grid-cols-[1.15fr_1fr] lg:pb-24 lg:pt-44">
         <div>
-          <nav className="animate-rise flex items-center gap-2 text-xs font-medium text-white/45" aria-label="Breadcrumb">
-            <Link href="/" className="transition-colors hover:text-white">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-white/70">Tools</span>
-          </nav>
-          <p className="eyebrow animate-rise mt-6 text-signal" style={{ animationDelay: "80ms" }}>
-            <span className="h-px w-8 bg-signal" />
+          <p className="eyebrow animate-rise text-signal" style={{ animationDelay: "80ms" }}>
+            <span className="pad" />
+            <span className="h-px w-8 bg-brand-600" />
             {eyebrow}
           </p>
           <h1

@@ -77,18 +77,18 @@ export default function RiskDisclosurePage() {
         ctaHref="/"
       />
 
-      <section className="bg-brand-50 py-16 text-brand-950 lg:py-20">
+      <section className="border-t border-white/10 bg-ink py-16 text-white lg:py-20">
         <div className="container-x">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-900/50">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
                 Last Updated: 3 December 2026
               </p>
               <div className="mt-10 space-y-10">
                 {sections.map((s) => (
                   <div key={s.h}>
                     <h2 className="text-xl font-bold">{s.h}</h2>
-                    <p className="mt-3.5 text-sm leading-relaxed text-brand-900/70 sm:text-base">{s.body}</p>
+                    <p className="mt-3.5 text-sm leading-relaxed text-white/65 sm:text-base">{s.body}</p>
                   </div>
                 ))}
               </div>
@@ -97,18 +97,18 @@ export default function RiskDisclosurePage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 text-brand-950 lg:py-20">
+      <section className="border-t border-white/10 bg-black py-16 text-white lg:py-20">
         <div className="container-x">
           <Reveal>
             <div className="max-w-3xl">
               <h2 className="text-2xl font-bold">Five Rules That Keep You Safer</h2>
               <ul className="mt-8 space-y-4">
                 {rules.map((r) => (
-                  <li key={r} className="flex items-start gap-4 border-t border-brand-900/10 pt-5 first:border-t-0 first:pt-0">
-                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600/10 text-brand-600">
+                  <li key={r} className="flex items-start gap-4 border-t border-white/10 pt-5 first:border-t-0 first:pt-0">
+                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-brand-600 bg-brand-600/15 text-white">
                       <IconCheck className="h-3.5 w-3.5" />
                     </span>
-                    <span className="text-sm font-medium text-brand-900/80 sm:text-base">{r}</span>
+                    <span className="text-sm font-medium text-white/75 sm:text-base">{r}</span>
                   </li>
                 ))}
               </ul>

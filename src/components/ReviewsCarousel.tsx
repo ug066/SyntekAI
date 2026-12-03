@@ -56,12 +56,12 @@ export default function ReviewsCarousel() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="flex justify-center text-brand-600/25">
+      <div className="flex justify-center text-brand-600">
         <IconQuote className="h-16 w-16" />
       </div>
       <div aria-live="polite" className="mt-6">
         <div key={index} className="animate-rise">
-          <p className="text-xl font-medium leading-relaxed text-brand-950 md:text-3xl md:leading-snug">
+          <p className="text-xl font-medium leading-relaxed text-white md:text-3xl md:leading-snug">
             &ldquo;{review.quote}&rdquo;
           </p>
           <div className="mt-7 flex items-center justify-center gap-1 text-signal">
@@ -69,8 +69,8 @@ export default function ReviewsCarousel() {
               <IconStar key={i} className="h-4 w-4" />
             ))}
           </div>
-          <p className="mt-4 text-sm font-semibold text-brand-800">{review.name}</p>
-          <p className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-brand-900/50">{review.role}</p>
+          <p className="mt-4 text-sm font-semibold text-white">{review.name}</p>
+          <p className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-white/45">{review.role}</p>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ export default function ReviewsCarousel() {
         <button
           type="button"
           onClick={() => setIndex((index - 1 + reviews.length) % reviews.length)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-brand-900/15 text-brand-800 transition-all hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+          className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white transition-all hover:border-brand-600 hover:bg-brand-600 hover:text-white"
           aria-label="Previous review"
         >
           ←
@@ -91,7 +91,7 @@ export default function ReviewsCarousel() {
               onClick={() => setIndex(i)}
               aria-label={`Show review ${i + 1}`}
               className={`h-2 rounded-full transition-all duration-300 ${
-                i === index ? "w-7 bg-brand-600" : "w-2 bg-brand-900/20 hover:bg-brand-900/40"
+                i === index ? "w-7 bg-brand-600" : "w-2 bg-white/20 hover:bg-white/40"
               }`}
             />
           ))}
@@ -99,7 +99,7 @@ export default function ReviewsCarousel() {
         <button
           type="button"
           onClick={() => setIndex((index + 1) % reviews.length)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-brand-900/15 text-brand-800 transition-all hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+          className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white transition-all hover:border-brand-600 hover:bg-brand-600 hover:text-white"
           aria-label="Next review"
         >
           →

@@ -17,6 +17,7 @@ const quickLinks = [
   { name: "Security And Trust", href: "/#security" },
   { name: "Reviews", href: "/#reviews" },
   { name: "FAQ", href: "/#faq" },
+  { name: "Contact", href: "/contact" },
 ];
 
 const legalLinks = [
@@ -27,7 +28,7 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-brand-950">
+    <footer className="relative border-t-2 border-brand-600 bg-black">
       <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center" aria-label="Syntek AI home page">
@@ -44,7 +45,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3">
             {toolLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-sm text-white/65 transition-colors hover:text-signal">
+                <Link href={l.href} className="text-sm text-white/65 transition-colors hover:text-white">
                   {l.name}
                 </Link>
               </li>
@@ -57,7 +58,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3">
             {quickLinks.map((l) => (
               <li key={l.name}>
-                <Link href={l.href} className="text-sm text-white/65 transition-colors hover:text-signal">
+                <Link href={l.href} className="text-sm text-white/65 transition-colors hover:text-white">
                   {l.name}
                 </Link>
               </li>
@@ -70,7 +71,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3">
             {legalLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-sm text-white/65 transition-colors hover:text-signal">
+                <Link href={l.href} className="text-sm text-white/65 transition-colors hover:text-white">
                   {l.name}
                 </Link>
               </li>

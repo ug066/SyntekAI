@@ -3,6 +3,7 @@ import WhatIs from "@/components/sections/WhatIs";
 import Features from "@/components/sections/Features";
 import HowItWorks from "@/components/sections/HowItWorks";
 import GetStarted from "@/components/sections/GetStarted";
+import SignupSection from "@/components/sections/SignupSection";
 import LiveMarket from "@/components/sections/LiveMarket";
 import WhyUs from "@/components/sections/WhyUs";
 import Security from "@/components/sections/Security";
@@ -18,6 +19,7 @@ export default function Home() {
       <Features />
       <HowItWorks />
       <GetStarted />
+      <SignupSection />
       <LiveMarket />
       <WhyUs />
       <Security />

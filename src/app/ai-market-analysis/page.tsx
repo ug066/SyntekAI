@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import IsoBoard from "@/components/IsoBoard";
 import ToolsStrip from "@/components/ToolsStrip";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
@@ -21,47 +22,6 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://syntekai.com/ai-market-analysis" },
 };
-
-const bars = [
-  { label: "Trend Direction", value: "Up", width: "86%", tone: "bg-signal" },
-  { label: "Momentum", value: "Rising", width: "72%", tone: "bg-brand-300" },
-  { label: "Volatility", value: "Normal", width: "44%", tone: "bg-brand-400" },
-];
-
-function MarketPulseVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[480px] rounded-3xl border border-white/10 bg-brand-950/60 p-7 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-9" aria-hidden="true">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-signal animate-pulse-soft" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Market Pulse</span>
-        </div>
-        <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60">
-          AI Reading
-        </span>
-      </div>
-      <div className="mt-7 space-y-6">
-        {bars.map((b, i) => (
-          <div key={b.label}>
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-white/70">{b.label}</span>
-              <span className="font-bold text-white">{b.value}</span>
-            </div>
-            <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-white/10">
-              <div
-                className={`h-full rounded-full ${b.tone} animate-rise`}
-                style={{ width: b.width, animationDelay: `${300 + i * 250}ms` }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="mt-7 rounded-2xl bg-signal/10 px-5 py-4 text-xs leading-relaxed text-signal">
-        Market summary: trend up, momentum rising, volatility normal. Read the full breakdown in your dashboard.
-      </p>
-    </div>
-  );
-}
 
 const whatItDoes = [
   "Scans price movement and volume across your watchlist in one pass",
@@ -130,24 +90,39 @@ export default function AiMarketAnalysisPage() {
         title="AI Market Analysis"
         sub="Know what the market is doing before you act. Syntek AI reads market conditions and explains them in plain words, so you trade with context instead of guesswork."
         ctaText="Start Analyzing Free"
-        ctaHref="/#start"
+        ctaHref="/#signup"
         secondaryText="See All Tools"
         secondaryHref="/#features"
-        visual={<MarketPulseVisual />}
+        visual={
+          <IsoBoard
+            eager
+            size="lg"
+            title="AI"
+            sub="MARKETS"
+            nodes={[
+          { label: "Trend", value: "Up" },
+          { label: "Momentum", value: "Rising" },
+          { label: "Volatility", value: "Normal" },
+          { label: "BTC", value: "+2.41%" },
+          { label: "ETH", value: "+1.82%" },
+          { label: "Gold", value: "+0.31%" },
+            ]}
+          />
+        }
       />
       <ToolsStrip active="/ai-market-analysis" />
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="eyebrow text-brand-600">
+            <p className="eyebrow text-signal">
               <span className="h-px w-8 bg-brand-600" />
               What It Does
             </p>
             <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               A Market Read You Can Actually Use
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-brand-900/70">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65">
               Most traders open their charts with no idea what the broader market is doing. AI market analysis fixes
               that in minutes, not hours.
             </p>
@@ -155,11 +130,11 @@ export default function AiMarketAnalysisPage() {
           <Reveal delay={120}>
             <ul className="space-y-6">
               {whatItDoes.map((item) => (
-                <li key={item} className="flex items-start gap-4 border-t border-brand-900/10 pt-6 first:border-t-0 first:pt-0">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600/10 text-brand-600">
+                <li key={item} className="flex items-start gap-4 border-t border-white/10 pt-6 first:border-t-0 first:pt-0">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-brand-600 bg-brand-600/15 text-white">
                     <IconCheck className="h-3.5 w-3.5" />
                   </span>
-                  <span className="text-sm leading-relaxed text-brand-900/75 sm:text-base">{item}</span>
+                  <span className="text-sm leading-relaxed text-white/70 sm:text-base">{item}</span>
                 </li>
               ))}
             </ul>
@@ -167,11 +142,11 @@ export default function AiMarketAnalysisPage() {
         </div>
       </section>
 
-      <section className="bg-brand-50 py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow justify-center text-brand-600">
+              <p className="eyebrow justify-center text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 How It Works
               </p>
@@ -184,9 +159,9 @@ export default function AiMarketAnalysisPage() {
             {steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 120}>
                 <div className="text-center">
-                  <span className="text-5xl font-extrabold leading-none text-outline-brand">{s.n}</span>
+                  <span className="text-5xl font-extrabold leading-none text-outline-signal">{s.n}</span>
                   <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
-                  <p className="mx-auto mt-2.5 max-w-[260px] text-sm leading-relaxed text-brand-900/65">{s.text}</p>
+                  <p className="mx-auto mt-2.5 max-w-[260px] text-sm leading-relaxed text-white/60">{s.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -194,11 +169,11 @@ export default function AiMarketAnalysisPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="max-w-2xl">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Why It Matters
               </p>
@@ -216,15 +191,15 @@ export default function AiMarketAnalysisPage() {
                   </span>
                   <div>
                     <h3 className="text-lg font-bold">{b.title}</h3>
-                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-brand-900/65 sm:text-base">{b.text}</p>
+                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">{b.text}</p>
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal delay={200}>
-            <div className="mt-14 border-t border-brand-900/10 pt-8">
-              <Link href="/ai-chart-analysis" className="group inline-flex items-center gap-3 text-sm font-bold text-brand-700 transition-colors hover:text-brand-600">
+            <div className="mt-14 border-t border-white/10 pt-8">
+              <Link href="/ai-chart-analysis" className="group inline-flex items-center gap-3 text-sm font-bold text-signal transition-colors hover:text-white">
                 Next tool: AI Chart Analysis
                 <IconArrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
@@ -233,11 +208,11 @@ export default function AiMarketAnalysisPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Quick Answers
               </p>

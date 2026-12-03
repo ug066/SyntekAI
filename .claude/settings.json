@@ -47,7 +47,13 @@
       "Bash(curl -s \"https://official-syntekai-mrxn9m7ub-usamagilani.vercel.app\")",
       "Bash(curl -s -o /dev/null -w \"sitemap: %{http_code}\\\\n\" \"https://official-syntekai-mrxn9m7ub-usamagilani.vercel.app/sitemap.xml\")",
       "Bash(curl -s -o /dev/null -w \"video: %{http_code}\\\\n\" \"https://official-syntekai-mrxn9m7ub-usamagilani.vercel.app/hero-video.mp4\")",
-      "Bash(curl -s -o /dev/null -w \"dev site: %{http_code}\\\\n\" http://localhost:3001/)"
+      "Bash(curl -s -o /dev/null -w \"dev site: %{http_code}\\\\n\" http://localhost:3001/)",
+      "Bash(curl -s \"https://official-syntekai-rho.vercel.app\")",
+      "Bash(curl -s -o /dev/null -w \"home: %{http_code}\\\\n\" \"https://official-syntekai-rho.vercel.app/\")",
+      "Bash(curl -s -o /dev/null -w \"sitemap: %{http_code}\\\\n\" \"https://official-syntekai-rho.vercel.app/sitemap.xml\")",
+      "Bash(curl -s -o /dev/null -w \"video: %{http_code}\\\\n\" \"https://official-syntekai-rho.vercel.app/hero-video.mp4\")",
+      "Bash(vercel projects *)",
+      "Bash(vercel remove *)"
     ],
     "additionalDirectories": [
       "c:\\Users\\Usama Gilani\\Downloads",

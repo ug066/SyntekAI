@@ -30,15 +30,16 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative scroll-mt-20 overflow-hidden bg-brand-950 py-24 lg:py-32">
-      <div className="absolute right-0 top-0 h-[360px] w-[360px] rounded-full bg-signal/10 blur-[130px]" aria-hidden="true" />
+    <section id="how-it-works" className="relative scroll-mt-20 overflow-hidden border-t border-white/10 bg-black py-24 lg:py-32">
+      <div className="pcb-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
 
       <div className="container-x relative">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow justify-center text-signal">
-              <span className="h-px w-8 bg-signal" />
+              <span className="h-px w-8 bg-brand-600" />
               Simple By Design
+              <span className="h-px w-8 bg-brand-600" />
             </p>
             <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl xl:text-5xl">
               How It Works
@@ -51,22 +52,21 @@ export default function HowItWorks() {
         </Reveal>
 
         <div className="relative mt-16">
-          <div
-            className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-gradient-to-r from-transparent via-signal/40 to-transparent lg:block"
-            aria-hidden="true"
-          />
-          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {/* circuit trace linking the steps */}
+          <span className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-0.5 bg-brand-600 lg:block" aria-hidden="true" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 120}>
-                <div className="group relative text-center">
-                  <div className="relative mx-auto grid h-14 w-14 place-items-center rounded-full border border-white/15 bg-white/5 text-signal transition-all duration-300 group-hover:border-signal group-hover:bg-signal group-hover:text-brand-950">
-                    <s.icon className="h-6 w-6" />
-                  </div>
-                  <span className="mt-6 block text-4xl font-extrabold leading-none text-outline-signal transition-colors duration-300 group-hover:text-signal">
-                    {s.n}
+                <div className="group relative flex h-full flex-col items-center text-center">
+                  <span className="relative z-10 grid h-16 w-16 place-items-center rounded-2xl border-2 border-brand-600 bg-black text-white transition-colors duration-300 group-hover:bg-brand-600">
+                    <s.icon className="h-7 w-7" />
                   </span>
-                  <h3 className="mt-3 text-lg font-bold text-white">{s.title}</h3>
-                  <p className="mx-auto mt-2.5 max-w-[260px] text-sm leading-relaxed text-white/55">{s.text}</p>
+                  <span className="h-6 w-0.5 bg-brand-600" aria-hidden="true" />
+                  <div className="chip-card w-full flex-1 p-6">
+                    <span className="text-xs font-bold tracking-[0.2em] text-signal">STEP {s.n}</span>
+                    <h3 className="mt-3 text-lg font-bold text-white">{s.title}</h3>
+                    <p className="mx-auto mt-2.5 max-w-[260px] text-sm leading-relaxed text-white/55">{s.text}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}

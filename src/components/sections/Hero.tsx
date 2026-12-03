@@ -1,12 +1,5 @@
 import Link from "next/link";
-import Ticker from "@/components/Ticker";
-import HeroContainers from "@/components/HeroContainers";
-
-const stats = [
-  { value: "07", label: "AI Tools In One Platform" },
-  { value: "24/7", label: "Market Coverage On Your Screen" },
-  { value: "$0", label: "Needed To Start Practicing" },
-];
+import HeroChip from "@/components/HeroChip";
 
 export default function Hero() {
   return (
@@ -26,7 +19,7 @@ export default function Hero() {
 
       <div className="container-x relative grid min-h-[100svh] items-center gap-2 pb-8 pt-32 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-10 lg:pt-28">
         <div className="relative z-10 mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
-          <div className="animate-rise inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 backdrop-blur-sm">
+          <div className="animate-rise inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2">
             <span className="h-2 w-2 rounded-full bg-signal animate-pulse-soft" />
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
               AI Trading Platform For Global Traders
@@ -38,7 +31,7 @@ export default function Hero() {
             style={{ animationDelay: "120ms" }}
           >
             Trade Smarter With{" "}
-            <span className="bg-gradient-to-r from-brand-300 via-brand-100 to-brand-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#1B6156] via-brand-400 to-brand-200 bg-clip-text text-transparent">
               Syntek AI
             </span>
           </h1>
@@ -52,25 +45,10 @@ export default function Hero() {
           </p>
 
           <div
-            className="animate-rise mx-auto mt-10 grid max-w-xl grid-cols-3 gap-3 sm:gap-4 lg:mx-0"
-            style={{ animationDelay: "360ms" }}
-          >
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-2xl border border-white/15 bg-white/5 px-3 py-5 backdrop-blur-md sm:px-4"
-              >
-                <p className="text-2xl font-bold text-signal sm:text-3xl">{s.value}</p>
-                <p className="mt-2 text-[11px] font-medium leading-snug text-white/70 sm:text-xs">{s.label}</p>
-              </div>
-            ))}
-          </div>
-
-          <div
-            className="animate-rise mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
+            className="animate-rise mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
             style={{ animationDelay: "440ms" }}
           >
-            <Link href="/#start" className="btn-signal">
+            <Link href="/#signup" className="btn-signal">
               Start Free Today
             </Link>
             <Link href="/#features" className="btn-ghost-dark">
@@ -90,11 +68,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <HeroContainers />
-      </div>
-
-      <div className="relative">
-        <Ticker />
+        <HeroChip />
       </div>
     </section>
   );

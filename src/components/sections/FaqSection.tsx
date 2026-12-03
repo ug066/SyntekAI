@@ -39,28 +39,29 @@ const faqs = [
 
 export default function FaqSection() {
   return (
-    <section id="faq" className="scroll-mt-20 bg-white py-24 text-brand-950 lg:py-32">
+    <section id="faq" className="relative scroll-mt-20 border-t border-white/10 bg-black py-24 lg:py-32">
       <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Reveal>
-            <p className="eyebrow text-brand-600">
+            <p className="eyebrow text-signal">
+              <span className="pad" />
               <span className="h-px w-8 bg-brand-600" />
               FAQ
             </p>
-            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl xl:text-5xl">
+            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl xl:text-5xl">
               Frequently Asked Questions
             </h2>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-900/65 sm:text-base">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60 sm:text-base">
               The questions we hear most often, answered without the fine print games.
             </p>
-            <Link href="/#start" className="btn-signal mt-8">
+            <Link href="/#signup" className="btn-signal mt-8">
               Start Free Today
             </Link>
           </Reveal>
         </div>
 
         <Reveal delay={100}>
-          <Faq items={faqs} />
+          <Faq items={faqs} tone="dark" />
         </Reveal>
       </div>
     </section>

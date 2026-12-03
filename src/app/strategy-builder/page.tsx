@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import IsoBoard from "@/components/IsoBoard";
 import ToolsStrip from "@/components/ToolsStrip";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
@@ -21,40 +22,6 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://syntekai.com/strategy-builder" },
 };
-
-const nodes = [
-  { title: "Entry Rule", desc: "When to open a position", tone: "border-signal/50 text-signal" },
-  { title: "Risk Limit", desc: "How much to risk per trade", tone: "border-brand-300/60 text-brand-300" },
-  { title: "Exit Rule", desc: "When to close, win or lose", tone: "border-brand-300/50 text-brand-300" },
-  { title: "Backtest", desc: "Prove it on history", tone: "border-white/30 text-white" },
-];
-
-function FlowVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[480px] rounded-3xl border border-white/10 bg-brand-950/60 p-7 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-9" aria-hidden="true">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-signal animate-pulse-soft" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Strategy Builder</span>
-        </div>
-        <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60">
-          No Code
-        </span>
-      </div>
-      <div className="mt-7 grid grid-cols-2 gap-4">
-        {nodes.map((n, i) => (
-          <div key={n.title} className={`animate-rise rounded-2xl border bg-white/[0.04] p-5 ${n.tone}`} style={{ animationDelay: `${250 + i * 160}ms` }}>
-            <p className="text-sm font-bold">{n.title}</p>
-            <p className="mt-1.5 text-xs text-white/50">{n.desc}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-7 rounded-2xl bg-signal/10 px-5 py-4 text-xs leading-relaxed text-signal">
-        Your rules, your risk, your plan. Test it on history before a single dollar is at stake.
-      </p>
-    </div>
-  );
-}
 
 const whatItDoes = [
   "Pick entry conditions like trend direction, breakouts, or price levels",
@@ -128,24 +95,39 @@ export default function StrategyBuilderPage() {
         title="Strategy Builder"
         sub="Build your own trading rules without writing a single line of code. Define entries, exits, and risk limits, then test the whole thing against history."
         ctaText="Build Your First Strategy"
-        ctaHref="/#start"
+        ctaHref="/#signup"
         secondaryText="See All Tools"
         secondaryHref="/#features"
-        visual={<FlowVisual />}
+        visual={
+          <IsoBoard
+            eager
+            size="lg"
+            title="IF"
+            sub="RULES"
+            nodes={[
+          { label: "Entry Rule" },
+          { label: "Exit Rule" },
+          { label: "Stop Level" },
+          { label: "Take Profit" },
+          { label: "Position Size" },
+          { label: "Code", value: "None" },
+            ]}
+          />
+        }
       />
       <ToolsStrip active="/strategy-builder" />
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="eyebrow text-brand-600">
+            <p className="eyebrow text-signal">
               <span className="h-px w-8 bg-brand-600" />
               What It Does
             </p>
             <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               Your Idea, Turned Into Clear Rules
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-brand-900/70">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65">
               Most traders have ideas, not plans. The strategy builder turns your idea into a plan you can test,
               improve, and follow.
             </p>
@@ -153,11 +135,11 @@ export default function StrategyBuilderPage() {
           <Reveal delay={120}>
             <ul className="space-y-6">
               {whatItDoes.map((item) => (
-                <li key={item} className="flex items-start gap-4 border-t border-brand-900/10 pt-6 first:border-t-0 first:pt-0">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600/10 text-brand-600">
+                <li key={item} className="flex items-start gap-4 border-t border-white/10 pt-6 first:border-t-0 first:pt-0">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-brand-600 bg-brand-600/15 text-white">
                     <IconCheck className="h-3.5 w-3.5" />
                   </span>
-                  <span className="text-sm leading-relaxed text-brand-900/75 sm:text-base">{item}</span>
+                  <span className="text-sm leading-relaxed text-white/70 sm:text-base">{item}</span>
                 </li>
               ))}
             </ul>
@@ -165,7 +147,7 @@ export default function StrategyBuilderPage() {
         </div>
       </section>
 
-      <section className="bg-brand-950 py-24 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
@@ -192,11 +174,11 @@ export default function StrategyBuilderPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="max-w-2xl">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Why It Matters
               </p>
@@ -214,15 +196,15 @@ export default function StrategyBuilderPage() {
                   </span>
                   <div>
                     <h3 className="text-lg font-bold">{b.title}</h3>
-                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-brand-900/65 sm:text-base">{b.text}</p>
+                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">{b.text}</p>
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal delay={200}>
-            <div className="mt-14 border-t border-brand-900/10 pt-8">
-              <Link href="/risk-management" className="group inline-flex items-center gap-3 text-sm font-bold text-brand-700 transition-colors hover:text-brand-600">
+            <div className="mt-14 border-t border-white/10 pt-8">
+              <Link href="/risk-management" className="group inline-flex items-center gap-3 text-sm font-bold text-signal transition-colors hover:text-white">
                 Next tool: Risk Management
                 <IconArrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
@@ -231,11 +213,11 @@ export default function StrategyBuilderPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Quick Answers
               </p>

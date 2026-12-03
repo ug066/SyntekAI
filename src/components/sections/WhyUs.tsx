@@ -36,42 +36,42 @@ const reasons = [
 
 export default function WhyUs() {
   return (
-    <section id="why" className="relative scroll-mt-20 overflow-hidden bg-brand-50 py-24 text-brand-950 lg:py-32">
-      <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal>
-            <p className="eyebrow text-brand-600">
-              <span className="h-px w-8 bg-brand-600" />
-              Why Syntek AI
-            </p>
-            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl xl:text-5xl">
-              Why Traders Choose Syntek AI
-            </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-brand-900/70">
-              Plenty of platforms sell hype. We built Syntek AI around the boring stuff that actually keeps you in the
-              game: practice, planning, and honest risk management.
-            </p>
-            <Link
-              href="/#start"
-              className="group mt-8 inline-flex items-center gap-2 text-sm font-bold text-brand-700 transition-colors hover:text-brand-600"
-            >
+    <section id="why" className="relative scroll-mt-20 overflow-hidden border-t border-white/10 bg-ink py-24 lg:py-32">
+      <div className="container-x">
+        <Reveal>
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-signal">
+                <span className="pad" />
+                <span className="h-px w-8 bg-brand-600" />
+                Why Syntek AI
+              </p>
+              <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl xl:text-5xl">
+                Why Traders Choose Syntek AI
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/60">
+                Plenty of platforms sell hype. We built Syntek AI around the boring stuff that actually keeps you in the
+                game: practice, planning, and honest risk management.
+              </p>
+            </div>
+            <Link href="/#signup" className="btn-ghost-brand shrink-0 self-start lg:self-end">
               Start Free Today
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              <span aria-hidden="true">→</span>
             </Link>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
 
-        <div>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r, i) => (
-            <Reveal key={r.n} delay={Math.min(i * 70, 280)}>
-              <div className="group flex items-start gap-6 border-t border-brand-900/10 py-8 first:border-t-0 first:pt-0">
-                <span className="text-4xl font-extrabold leading-none text-outline-brand transition-colors duration-300 group-hover:text-brand-600">
-                  {r.n}
-                </span>
-                <div>
-                  <h3 className="text-lg font-bold sm:text-xl">{r.title}</h3>
-                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-brand-900/65 sm:text-base">{r.text}</p>
+            <Reveal key={r.n} delay={Math.min((i % 3) * 90, 270)} className="h-full">
+              <div className="group relative h-full bg-black p-8 transition-colors duration-300 hover:bg-[#020a08] sm:p-9">
+                <span className="absolute left-0 top-0 h-0.5 w-0 bg-brand-600 transition-all duration-500 group-hover:w-full" aria-hidden="true" />
+                <div className="flex items-center gap-3">
+                  <span className="pad !h-3 !w-3" />
+                  <span className="text-sm font-bold tracking-[0.2em] text-signal">{r.n}</span>
                 </div>
+                <h3 className="mt-6 text-lg font-bold text-white sm:text-xl">{r.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/55 sm:text-base">{r.text}</p>
               </div>
             </Reveal>
           ))}

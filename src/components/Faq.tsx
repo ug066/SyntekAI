@@ -5,7 +5,7 @@ import { IconPlus } from "@/components/icons";
 
 export type FaqItem = { q: string; a: string };
 
-export default function Faq({ items, tone = "light" }: { items: FaqItem[]; tone?: "light" | "dark" }) {
+export default function Faq({ items, tone = "dark" }: { items: FaqItem[]; tone?: "light" | "dark" }) {
   const [open, setOpen] = useState<number | null>(0);
   const dark = tone === "dark";
 
@@ -23,7 +23,7 @@ export default function Faq({ items, tone = "light" }: { items: FaqItem[]; tone?
             >
               <span
                 className={`text-base font-semibold transition-colors md:text-lg ${
-                  isOpen ? (dark ? "text-signal" : "text-brand-600") : dark ? "text-white" : "text-brand-950"
+                  isOpen ? (dark ? "text-white" : "text-brand-600") : dark ? "text-white" : "text-brand-950"
                 }`}
               >
                 {item.q}

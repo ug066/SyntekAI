@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import IsoBoard from "@/components/IsoBoard";
 import ToolsStrip from "@/components/ToolsStrip";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
@@ -21,67 +22,6 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://syntekai.com/ai-trading-signals" },
 };
-
-const feed = [
-  {
-    pair: "BTC/USD",
-    idea: "Potential long setup",
-    reason: "Trend holding above support with rising volume.",
-    tag: "Idea",
-    tone: "border-l-signal text-signal",
-    dot: "bg-signal",
-  },
-  {
-    pair: "EUR/USD",
-    idea: "Watch for breakout",
-    reason: "Range tightening near resistance. Waiting for confirmation.",
-    tag: "Watch",
-    tone: "border-l-brand-300 text-brand-300",
-    dot: "bg-brand-300",
-  },
-  {
-    pair: "TSLA",
-    idea: "Avoid chasing",
-    reason: "Momentum fading after a sharp run. Chasing here is risky.",
-    tag: "Caution",
-    tone: "border-l-red-400 text-red-400",
-    dot: "bg-red-400",
-  },
-];
-
-function SignalFeedVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[480px] rounded-3xl border border-white/10 bg-brand-950/60 p-7 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-9" aria-hidden="true">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-signal animate-pulse-soft" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Signal Feed</span>
-        </div>
-        <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60">
-          Sample
-        </span>
-      </div>
-      <div className="mt-6 space-y-4">
-        {feed.map((f, i) => (
-          <div key={f.pair} className={`animate-rise rounded-r-2xl border-l-4 bg-white/[0.04] p-5 ${f.tone}`} style={{ animationDelay: `${250 + i * 180}ms` }}>
-            <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2.5 text-sm font-bold text-white">
-                <span className={`h-2 w-2 rounded-full ${f.dot}`} />
-                {f.pair}
-              </span>
-              <span className={`text-[10px] font-bold uppercase tracking-[0.16em] ${f.tone}`}>{f.tag}</span>
-            </div>
-            <p className="mt-2 text-sm font-semibold text-white/90">{f.idea}</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/50">{f.reason}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-6 rounded-2xl bg-signal/10 px-5 py-4 text-xs leading-relaxed text-signal">
-        Every idea comes with its reasoning. You check it, you decide. Signals are never orders.
-      </p>
-    </div>
-  );
-}
 
 const whatYouGet = [
   "A direction idea: long, short, or stay out",
@@ -132,14 +72,29 @@ export default function AiTradingSignalsPage() {
         title="AI Trading Signals"
         sub="Signal ideas with the reasoning attached. See what the AI sees, check the logic yourself, and decide with your own judgment."
         ctaText="See Sample Signals"
-        ctaHref="/#start"
+        ctaHref="/#signup"
         secondaryText="See All Tools"
         secondaryHref="/#features"
-        visual={<SignalFeedVisual />}
+        visual={
+          <IsoBoard
+            eager
+            size="lg"
+            title="AI"
+            sub="SIGNALS"
+            nodes={[
+          { label: "Signal Idea" },
+          { label: "Reasoning" },
+          { label: "Entry Zone" },
+          { label: "Stop Level" },
+          { label: "Your Call" },
+          { label: "Advice", value: "Not" },
+            ]}
+          />
+        }
       />
       <ToolsStrip active="/ai-trading-signals" />
 
-      <div className="border-b border-white/10 bg-brand-900/40">
+      <div className="border-b border-white/10 bg-white/30">
         <div className="container-x flex items-center gap-3 py-4">
           <span className="h-2 w-2 shrink-0 rounded-full bg-brand-300 animate-pulse-soft" />
           <p className="text-xs leading-relaxed text-white/70">
@@ -149,17 +104,17 @@ export default function AiTradingSignalsPage() {
         </div>
       </div>
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="eyebrow text-brand-600">
+            <p className="eyebrow text-signal">
               <span className="h-px w-8 bg-brand-600" />
               What A Signal Includes
             </p>
             <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               Ideas With Their Homework Shown
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-brand-900/70">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65">
               Most signal services sell mystery. We sell transparency. If an idea can't be explained in plain words,
               it doesn't reach your feed.
             </p>
@@ -167,11 +122,11 @@ export default function AiTradingSignalsPage() {
           <Reveal delay={120}>
             <ul className="space-y-6">
               {whatYouGet.map((item) => (
-                <li key={item} className="flex items-start gap-4 border-t border-brand-900/10 pt-6 first:border-t-0 first:pt-0">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600/10 text-brand-600">
+                <li key={item} className="flex items-start gap-4 border-t border-white/10 pt-6 first:border-t-0 first:pt-0">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-brand-600 bg-brand-600/15 text-white">
                     <IconCheck className="h-3.5 w-3.5" />
                   </span>
-                  <span className="text-sm leading-relaxed text-brand-900/75 sm:text-base">{item}</span>
+                  <span className="text-sm leading-relaxed text-white/70 sm:text-base">{item}</span>
                 </li>
               ))}
             </ul>
@@ -179,18 +134,18 @@ export default function AiTradingSignalsPage() {
         </div>
       </section>
 
-      <section className="bg-brand-50 py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow justify-center text-brand-600">
+              <p className="eyebrow justify-center text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Use Them Safely
               </p>
               <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 How To Use Signals Safely
               </h2>
-              <p className="mt-5 text-sm leading-relaxed text-brand-900/65 sm:text-base">
+              <p className="mt-5 text-sm leading-relaxed text-white/60 sm:text-base">
                 Signals work best when you stay in charge. These four rules keep it that way.
               </p>
             </div>
@@ -199,10 +154,10 @@ export default function AiTradingSignalsPage() {
             {howToUse.map((h, i) => (
               <Reveal key={h.title} delay={i * 100}>
                 <div className="flex items-start gap-5">
-                  <span className="text-4xl font-extrabold leading-none text-outline-brand">0{i + 1}</span>
+                  <span className="text-4xl font-extrabold leading-none text-outline-signal">0{i + 1}</span>
                   <div>
                     <h3 className="text-lg font-bold">{h.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-brand-900/65">{h.text}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-white/60">{h.text}</p>
                   </div>
                 </div>
               </Reveal>
@@ -211,11 +166,11 @@ export default function AiTradingSignalsPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow justify-center text-brand-600">
+              <p className="eyebrow justify-center text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 The Fine Print
               </p>
@@ -229,7 +184,7 @@ export default function AiTradingSignalsPage() {
                   "No promises of specific returns on any trade",
                   "No advice about your personal financial situation",
                 ].map((line) => (
-                  <p key={line} className="flex items-start gap-3 border-t border-brand-900/10 pt-4 text-sm leading-relaxed text-brand-900/75 sm:text-base">
+                  <p key={line} className="flex items-start gap-3 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/70 sm:text-base">
                     <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-red-400/10 text-red-500">✕</span>
                     {line}
                   </p>
@@ -238,8 +193,8 @@ export default function AiTradingSignalsPage() {
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <div className="mt-14 border-t border-brand-900/10 pt-8">
-              <Link href="/backtesting" className="group inline-flex items-center gap-3 text-sm font-bold text-brand-700 transition-colors hover:text-brand-600">
+            <div className="mt-14 border-t border-white/10 pt-8">
+              <Link href="/backtesting" className="group inline-flex items-center gap-3 text-sm font-bold text-signal transition-colors hover:text-white">
                 Next tool: Backtesting
                 <IconArrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
@@ -248,11 +203,11 @@ export default function AiTradingSignalsPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Quick Answers
               </p>

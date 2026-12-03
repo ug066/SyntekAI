@@ -38,15 +38,60 @@
   .btn-signal {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-500;
   }
-  .btn-signal:hover {
-    box-shadow: 0 0 40px rgb(27 97 86 / 0.45);
-  }
   .btn-ghost-dark {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/5;
   }
   .btn-ghost-brand {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-600/25 px-7 py-3.5 text-sm font-semibold text-brand-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-600/60 hover:bg-brand-600/5;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-600 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-600;
   }
+
+  /* Chip style card: black panel, thin border, #1B6156 corner brackets */
+  .chip-card {
+    @apply relative rounded-2xl border border-white/10 bg-black transition-colors duration-300;
+  }
+  .chip-card::before,
+  .chip-card::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: #1b6156;
+    pointer-events: none;
+  }
+  .chip-card::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid #1b6156;
+    border-left: 2px solid #1b6156;
+    border-top-left-radius: 16px;
+  }
+  .chip-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid #1b6156;
+    border-right: 2px solid #1b6156;
+    border-bottom-right-radius: 16px;
+  }
+  .chip-card:hover {
+    border-color: rgb(27 97 86 / 0.9);
+  }
+
+  /* little solder pad used next to eyebrows and traces */
+  .pad {
+    @apply inline-block h-2 w-2 shrink-0 rounded-full border-2 border-brand-600 bg-black;
+  }
+}
+
+/* Static circuit-board dot grid (painted once, no animation) */
+.pcb-bg {
+  background-image: radial-gradient(rgb(27 97 86 / 0.28) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+}
+.trace-line {
+  background: linear-gradient(90deg, #1b6156, rgb(27 97 86 / 0));
+}
+
+@layer components {
   .eyebrow {
     @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em];
   }
@@ -158,4 +203,38 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* intl-tel-input (phone field) on the dark theme */
+.iti-dark .iti {
+  width: 100%;
+}
+.iti-dark .iti__selected-flag {
+  background: transparent !important;
+  padding: 0 8px 0 0;
+}
+.iti-dark .iti__selected-dial-code {
+  color: #fff;
+}
+.iti-dark .iti__arrow {
+  border-top-color: rgb(255 255 255 / 0.6);
+}
+.iti-dark .iti__arrow--up {
+  border-bottom-color: rgb(255 255 255 / 0.6);
+}
+.iti-dark .iti__country-list {
+  background: #000;
+  border: 1px solid #1b6156;
+  color: #fff;
+  max-width: 320px;
+  white-space: normal;
+}
+.iti-dark .iti__country.iti__highlight {
+  background: #1b6156;
+}
+.iti-dark .iti__dial-code {
+  color: rgb(255 255 255 / 0.5);
+}
+.iti-dark .iti__divider {
+  border-bottom-color: rgb(255 255 255 / 0.1);
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import IsoBoard from "@/components/IsoBoard";
 import ToolsStrip from "@/components/ToolsStrip";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
@@ -22,62 +23,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://syntekai.com/backtesting" },
 };
 
-const curve =
-  "M0 190 C 40 188, 60 178, 90 176 C 120 174, 140 168, 170 170 C 200 172, 220 150, 250 148 C 280 146, 300 130, 330 134 C 360 138, 380 116, 410 110 C 440 104, 470 90, 500 78";
-
-function EquityVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[480px] rounded-3xl border border-white/10 bg-brand-950/60 p-7 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-9" aria-hidden="true">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-signal animate-pulse-soft" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Backtest Report</span>
-        </div>
-        <span className="rounded-full bg-signal/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-signal">
-          5 Year Test
-        </span>
-      </div>
-      <svg viewBox="0 0 500 200" className="mt-5 w-full">
-        <defs>
-          <linearGradient id="eqArea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#7ec0b3" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#7ec0b3" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        {[40, 90, 140].map((yy) => (
-          <line key={yy} x1="0" y1={yy} x2="500" y2={yy} stroke="rgba(255,255,255,0.07)" strokeWidth="1" />
-        ))}
-        <path d={`${curve} L 500 200 L 0 200 Z`} fill="url(#eqArea)" />
-        <path d={curve} fill="none" stroke="#7ec0b3" strokeWidth="2.5" strokeLinecap="round" className="animate-draw" />
-        <circle cx="500" cy="78" r="5" fill="#7ec0b3" className="animate-pulse-soft" />
-        <rect x="150" y="120" width="70" height="55" rx="8" fill="#f87171" fillOpacity="0.12" />
-        <text x="185" y="138" fill="#f87171" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="inherit">
-          Drawdown
-        </text>
-        <text x="185" y="152" fill="#f87171" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="inherit">
-          -12%
-        </text>
-      </svg>
-      <div className="mt-4 grid grid-cols-3 gap-4 border-t border-white/10 pt-4">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">Win Rate</p>
-          <p className="mt-1 text-sm font-bold text-white">54%</p>
-        </div>
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">Profit Factor</p>
-          <p className="mt-1 text-sm font-bold text-signal">1.8</p>
-        </div>
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">Trades</p>
-          <p className="mt-1 text-sm font-bold text-white">412</p>
-        </div>
-      </div>
-      <p className="mt-5 rounded-2xl bg-white/5 px-5 py-3.5 text-[11px] leading-relaxed text-white/45">
-        Sample report for illustration. Past performance never guarantees future results.
-      </p>
-    </div>
-  );
-}
 
 const whatItShows = [
   "Win rate: how often the strategy would have won",
@@ -151,24 +96,39 @@ export default function BacktestingPage() {
         title="Backtesting Of Strategies"
         sub="Run any strategy against years of historical data and see how it would have performed. Fix the flaws on paper before they cost you real money."
         ctaText="Test Your First Strategy"
-        ctaHref="/#start"
+        ctaHref="/#signup"
         secondaryText="See All Tools"
         secondaryHref="/#features"
-        visual={<EquityVisual />}
+        visual={
+          <IsoBoard
+            eager
+            size="lg"
+            title="10Y"
+            sub="BACKTEST"
+            nodes={[
+          { label: "Win Rate" },
+          { label: "Max Drawdown" },
+          { label: "Total Trades" },
+          { label: "Profit Factor" },
+          { label: "Market History" },
+          { label: "Your Rules" },
+            ]}
+          />
+        }
       />
       <ToolsStrip active="/backtesting" />
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="eyebrow text-brand-600">
+            <p className="eyebrow text-signal">
               <span className="h-px w-8 bg-brand-600" />
               What It Shows You
             </p>
             <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               Your Strategy's Report Card
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-brand-900/70">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65">
               Every strategy looks good in your head. Backtesting shows how it actually behaves across years of
               market history, including the ugly stretches.
             </p>
@@ -176,11 +136,11 @@ export default function BacktestingPage() {
           <Reveal delay={120}>
             <ul className="space-y-6">
               {whatItShows.map((item) => (
-                <li key={item} className="flex items-start gap-4 border-t border-brand-900/10 pt-6 first:border-t-0 first:pt-0">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600/10 text-brand-600">
+                <li key={item} className="flex items-start gap-4 border-t border-white/10 pt-6 first:border-t-0 first:pt-0">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-brand-600 bg-brand-600/15 text-white">
                     <IconCheck className="h-3.5 w-3.5" />
                   </span>
-                  <span className="text-sm leading-relaxed text-brand-900/75 sm:text-base">{item}</span>
+                  <span className="text-sm leading-relaxed text-white/70 sm:text-base">{item}</span>
                 </li>
               ))}
             </ul>
@@ -188,7 +148,7 @@ export default function BacktestingPage() {
         </div>
       </section>
 
-      <section className="bg-brand-950 py-24 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
@@ -215,11 +175,11 @@ export default function BacktestingPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-black py-24 text-white lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="max-w-2xl">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Why It Matters
               </p>
@@ -237,15 +197,15 @@ export default function BacktestingPage() {
                   </span>
                   <div>
                     <h3 className="text-lg font-bold">{b.title}</h3>
-                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-brand-900/65 sm:text-base">{b.text}</p>
+                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">{b.text}</p>
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal delay={200}>
-            <div className="mt-14 border-t border-brand-900/10 pt-8">
-              <Link href="/ai-market-analysis" className="group inline-flex items-center gap-3 text-sm font-bold text-brand-700 transition-colors hover:text-brand-600">
+            <div className="mt-14 border-t border-white/10 pt-8">
+              <Link href="/ai-market-analysis" className="group inline-flex items-center gap-3 text-sm font-bold text-signal transition-colors hover:text-white">
                 Back to the start: AI Market Analysis
                 <IconArrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
@@ -254,11 +214,11 @@ export default function BacktestingPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-24 text-brand-950 lg:py-28">
+      <section className="border-t border-white/10 bg-ink py-24 text-white lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <p className="eyebrow text-brand-600">
+              <p className="eyebrow text-signal">
                 <span className="h-px w-8 bg-brand-600" />
                 Quick Answers
               </p>

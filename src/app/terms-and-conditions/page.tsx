@@ -75,17 +75,17 @@ export default function TermsPage() {
         ctaText="Back To Home"
         ctaHref="/"
       />
-      <section className="bg-white py-16 text-brand-950 lg:py-20">
+      <section className="border-t border-white/10 bg-black py-16 text-white lg:py-20">
         <div className="container-x">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-900/50">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
               Last Updated: 3 December 2026
             </p>
             <div className="mt-10 max-w-3xl">
               {sections.map((s) => (
-                <div key={s.h} className="border-t border-brand-900/10 py-8 first:border-t-0 first:pt-0">
+                <div key={s.h} className="border-t border-white/10 py-8 first:border-t-0 first:pt-0">
                   <h2 className="text-xl font-bold">{s.h}</h2>
-                  <p className="mt-3.5 text-sm leading-relaxed text-brand-900/70 sm:text-base">{s.body}</p>
+                  <p className="mt-3.5 text-sm leading-relaxed text-white/65 sm:text-base">{s.body}</p>
                 </div>
               ))}
             </div>

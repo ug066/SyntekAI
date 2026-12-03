@@ -31,7 +31,7 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? "border-b border-white/10 bg-ink/90 backdrop-blur-xl"
+          ? "border-b border-white/10 bg-black/95"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -66,7 +66,7 @@ export default function Navbar() {
                 toolsOpen ? "visible opacity-100" : "invisible opacity-0"
               }`}
             >
-              <div className="rounded-2xl border border-white/10 bg-brand-950/95 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl">
+              <div className="chip-card p-2 shadow-2xl shadow-black/60">
                 {tools.map((t) => (
                   <Link
                     key={t.href}
@@ -75,10 +75,10 @@ export default function Navbar() {
                     className="group flex items-center justify-between gap-4 rounded-xl px-4 py-3 transition-colors hover:bg-white/5"
                   >
                     <span>
-                      <span className="block text-sm font-semibold text-white group-hover:text-signal">{t.name}</span>
+                      <span className="block text-sm font-semibold text-white">{t.name}</span>
                       <span className="block text-xs text-white/50">{t.blurb}</span>
                     </span>
-                    <span className="text-white/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-signal">
+                    <span className="text-white/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white">
                       →
                     </span>
                   </Link>
@@ -98,10 +98,13 @@ export default function Navbar() {
           <Link href="/#faq" className="text-sm font-medium text-white/80 transition-colors hover:text-white">
             FAQ
           </Link>
+          <Link href="/contact" className="text-sm font-medium text-white/80 transition-colors hover:text-white">
+            Contact
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/#start" className="btn-signal hidden !px-5 !py-2.5 sm:inline-flex">
+          <Link href="/#signup" className="btn-signal hidden !px-5 !py-2.5 sm:inline-flex">
             Start Free
           </Link>
           <button
@@ -116,7 +119,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-ink/95 backdrop-blur-xl lg:hidden">
+        <div className="border-t border-white/10 bg-black lg:hidden">
           <div className="container-x max-h-[calc(100vh-72px)] overflow-y-auto py-6">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               <Link href="/#how-it-works" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-medium text-white/85 hover:bg-white/5">
@@ -131,6 +134,9 @@ export default function Navbar() {
               <Link href="/#faq" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-medium text-white/85 hover:bg-white/5">
                 FAQ
               </Link>
+              <Link href="/contact" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-medium text-white/85 hover:bg-white/5">
+                Contact
+              </Link>
             </nav>
             <p className="mt-6 px-4 text-xs font-semibold uppercase tracking-[0.22em] text-white/40">Platform Tools</p>
             <nav className="mt-2 flex flex-col gap-1" aria-label="Platform tools">
@@ -140,7 +146,7 @@ export default function Navbar() {
                 </Link>
               ))}
             </nav>
-            <Link href="/#start" onClick={() => setOpen(false)} className="btn-signal mt-6 w-full">
+            <Link href="/#signup" onClick={() => setOpen(false)} className="btn-signal mt-6 w-full">
               Start Free
             </Link>
           </div>
