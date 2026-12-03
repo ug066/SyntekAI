@@ -41,6 +41,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Syntek AI" }],
   creator: "Syntek AI",
   publisher: "Syntek AI",
+  verification: {
+    google: "LMJ6usoqMASOEYLAQxlWTYCW9WiJ8OXD-9RTg3M6cR0",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -94,6 +97,14 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) add attributes to <body> before React loads */}
       <body className={`${poppins.variable} font-sans antialiased`} suppressHydrationWarning>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND78X9MV" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());`,
+          }}
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <UtmCapture />
         <Navbar />
