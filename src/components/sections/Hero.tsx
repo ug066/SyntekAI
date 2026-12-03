@@ -13,14 +13,6 @@ export default function Hero() {
     <section className="relative overflow-hidden bg-ink">
       {/* Atmosphere */}
       <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(60% 55% at 78% 42%, rgba(27,97,86,0.28), transparent 70%), radial-gradient(40% 40% at 10% 10%, rgba(126,192,179,0.07), transparent 70%)",
-        }}
-      />
-      <div
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         aria-hidden="true"
         style={{

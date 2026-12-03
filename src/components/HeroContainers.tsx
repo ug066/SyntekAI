@@ -21,12 +21,6 @@ const containers: {
   { label: "ETH", code: "STK 1880 · CRYPTO", x: 30, y: 274, z: 0, ry: -30, tone: "dark" },
 ];
 
-const dust = [
-  [12, 78, 0], [24, 30, 2.1], [36, 64, 4.3], [48, 18, 1.2], [58, 86, 3.4],
-  [66, 44, 5.6], [74, 70, 0.8], [82, 26, 2.9], [90, 58, 4.9], [8, 48, 6.2],
-  [30, 92, 3.1], [70, 12, 1.7], [52, 52, 5.1], [94, 82, 0.4],
-];
-
 function vars(v: Record<string, string | number>) {
   return v as CSSProperties;
 }
@@ -79,8 +73,6 @@ export default function HeroContainers() {
   return (
     <div ref={rootRef} className={styles.root} aria-hidden="true">
       <div className={styles.stage}>
-        <div className={styles.glow} />
-        <div className={styles.glowWarm} />
         <div className={styles.floorShadow} />
 
         <div className={styles.rig}>
@@ -120,13 +112,6 @@ export default function HeroContainers() {
           </div>
         </div>
 
-        <div className={styles.orbWrap}>
-          <div className={styles.orb} />
-        </div>
-        <div className={styles.orbSmallWrap}>
-          <div className={styles.orbSmall} />
-        </div>
-
         <div className={`${styles.chip} ${styles.chipA}`}>
           <span className={styles.chipDot} />
           <span className={styles.chipLabel}>BTC/USD</span>
@@ -136,15 +121,6 @@ export default function HeroContainers() {
           <span className={styles.chipDot} />
           <span className={styles.chipLabel}>AI Signal</span>
           <span className={styles.chipStrong}>Gold · Bullish</span>
-        </div>
-
-        <div className={styles.dust}>
-          {dust.map(([left, top, delay], i) => (
-            <span
-              key={i}
-              style={vars({ left: `${left}%`, top: `${top}%`, "--d": `${delay}s`, "--s": `${2 + (i % 3)}px` })}
-            />
-          ))}
         </div>
       </div>
     </div>
