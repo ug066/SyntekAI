@@ -37,7 +37,7 @@ const sections = [
   },
   {
     h: "7. Your Rights",
-    body: "Depending on where you live, you may have rights to access, correct, export, or delete your personal data, and to object to certain processing. To use any of these rights, contact us at support@syntekai.com.",
+    body: "Depending on where you live, you may have rights to access, correct, export, or delete your personal data, and to object to certain processing. To use any of these rights, contact us at support@official-syntekai.com.",
   },
   {
     h: "8. Children's Privacy",
@@ -53,7 +53,7 @@ const sections = [
   },
   {
     h: "11. Contact Us",
-    body: "Questions about your privacy? Reach us at support@syntekai.com and we will get back to you.",
+    body: "Questions about your privacy? Reach us at support@official-syntekai.com and we will get back to you.",
   },
 ];
 

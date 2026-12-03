@@ -61,7 +61,7 @@ const sections = [
   },
   {
     h: "13. Contact Us",
-    body: "Questions about these terms? Reach us at support@syntekai.com and we will get back to you.",
+    body: "Questions about these terms? Reach us at support@official-syntekai.com and we will get back to you.",
   },
 ];
 
