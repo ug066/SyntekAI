@@ -5,6 +5,7 @@ import { IconCheck } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Thank You",
   robots: { index: false, follow: false },
+  alternates: { canonical: "https://official-syntekai.com/thank-you" },
 };
 
 export default function ThankYouPage() {
