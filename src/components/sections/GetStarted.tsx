@@ -31,9 +31,14 @@ export default function GetStarted() {
                 From zero to practicing trader in one afternoon. That's the whole onboarding, honestly.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link href="/#signup" className="btn-signal">
+                <a
+                  href="https://vectorai360.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-signal"
+                >
                   Create Your Free Account
-                </Link>
+                </a>
                 <Link href="/#features" className="btn-ghost-brand">
                   See The Full Toolkit
                 </Link>

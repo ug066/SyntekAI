@@ -219,10 +219,10 @@ export default function LeadForm({
       password: makePassword(),
       offerName: OFFER_NAME,
       offerWebsite: window.location.href,
-      source_page: pathname,
-      form_name: formName,
+      custom1: window.location.hostname,
+      custom2: window.location.href,
+      custom3: "a",
       ...utm,
-      submitted_at: new Date().toISOString(),
     };
 
     try {
