@@ -209,6 +209,9 @@
 .iti-dark .iti {
   width: 100%;
 }
+.iti-dark {
+  position: relative;
+}
 .iti-dark .iti__selected-flag {
   background: transparent !important;
   padding: 0 8px 0 0;
@@ -241,4 +244,20 @@
 }
 .iti-dark .iti__divider {
   border-bottom-color: rgb(255 255 255 / 0.1);
+}
+
+/* touch devices: iti adds `iti-mobile` to <body> and tries to show the
+   country list as a fixed fullscreen overlay — keep it as a normal
+   anchored dropdown under the field, same as desktop */
+.iti-mobile .iti-dark .iti--container {
+  position: absolute !important;
+  top: 100% !important;
+  bottom: auto !important;
+  left: 0 !important;
+  display: block !important;
+  width: 100% !important;
+}
+.iti-mobile .iti-dark .iti__country-list {
+  max-height: 300px !important;
+  width: 100% !important;
 }

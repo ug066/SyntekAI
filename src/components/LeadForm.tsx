@@ -152,6 +152,9 @@ export default function LeadForm({
           separateDialCode: true,
           preferredCountries: PREFERRED,
           utilsScript: ITI_UTILS,
+          /* keep the country list inside the form so phones show the same
+             anchored dropdown as desktop instead of the fullscreen popup */
+          dropdownContainer: wrapRef.current?.querySelector(".iti-dark") || undefined,
         });
       }
     };
