@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { IconChevron, IconMenu, IconX } from "@/components/icons";
@@ -45,13 +44,15 @@ export default function Navbar() {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element -- direct load keeps the logo (LCP) off the image optimizer chain */}
+          <img
             src="/Syntek-Ai-Logo.webp"
             alt="Syntek AI logo"
             width={140}
             height={40}
+            fetchPriority="high"
+            decoding="async"
             className="h-10 w-auto object-contain"
-            priority
           />
         </Link>
 

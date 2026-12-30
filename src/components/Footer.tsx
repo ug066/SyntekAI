@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const toolLinks = [
@@ -32,7 +31,8 @@ export default function Footer() {
       <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center" aria-label="Syntek AI home page">
-            <Image src="/Syntek-Ai-Logo.webp" alt="Syntek AI logo" width={154} height={44} className="h-11 w-auto object-contain" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- same raw asset as the preloaded nav logo */}
+            <img src="/Syntek-Ai-Logo.webp" alt="Syntek AI logo" width={154} height={44} decoding="async" className="h-11 w-auto object-contain" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">
             Seven AI trading tools in one place. Analyze markets, practice with virtual funds, and plan your risk

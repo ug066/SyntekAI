@@ -97,12 +97,18 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) add attributes to <body> before React loads */}
       <body className={`${poppins.variable} font-sans antialiased`} suppressHydrationWarning>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND78X9MV" />
+        <link rel="preload" as="image" href="/Syntek-Ai-Logo.webp" fetchPriority="high" />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());`,
+  gtag('js', new Date());
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-ND78X9MV';
+    document.head.appendChild(s);
+  });`,
           }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
