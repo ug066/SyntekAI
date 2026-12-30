@@ -83,16 +83,14 @@ export default function Features() {
               className={i === features.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""}
             >
               <Link href={f.href} className="chip-card group flex h-full flex-col p-7 sm:p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-brand-600 bg-brand-600/15 text-sm font-bold text-white transition-colors duration-300 group-hover:bg-brand-600">
-                    {f.n}
-                  </span>
+                <span className="grid h-12 w-12 place-items-center rounded-xl border border-brand-600 bg-brand-600/15 text-sm font-bold text-white transition-colors duration-300 group-hover:bg-brand-600">
+                  {f.n}
+                </span>
+                <div className="mt-6 w-full">
                   <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
                     {f.tag}
                   </span>
-                </div>
-                <div className="mt-8">
-                  <h3 className="text-xl font-bold text-white sm:text-2xl">{f.title}</h3>
+                  <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">{f.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/60">{f.text}</p>
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-signal">
                     Explore

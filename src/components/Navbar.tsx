@@ -36,7 +36,15 @@ export default function Navbar() {
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between">
-        <Link href="/" className="flex items-center" aria-label="Syntek AI home page">
+        <Link
+          href="/"
+          className="flex items-center"
+          aria-label="Syntek AI home page"
+          onClick={() => {
+            setOpen(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
           <Image
             src="/Syntek-Ai-Logo.webp"
             alt="Syntek AI logo"

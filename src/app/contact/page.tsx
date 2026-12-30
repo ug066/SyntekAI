@@ -19,7 +19,7 @@ export default function ContactPage() {
             <span className="h-px w-8 bg-brand-600" />
             Contact Us
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">
             Get In Touch With Syntek AI
           </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-white/65 sm:text-lg">

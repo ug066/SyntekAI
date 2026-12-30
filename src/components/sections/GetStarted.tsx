@@ -58,11 +58,11 @@ export default function GetStarted() {
               <div className="space-y-4">
                 {steps.map((s, i) => (
                   <Reveal key={s.n} delay={i * 120}>
-                    <div className="relative flex items-center gap-5 rounded-2xl border border-white/10 bg-black p-5 sm:p-6">
-                      <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-brand-600 text-xl font-bold text-white">
+                    <div className="relative flex flex-col rounded-2xl border border-white/10 bg-black p-5 sm:p-6">
+                      <span className="relative z-10 grid h-14 w-14 place-items-center rounded-xl bg-brand-600 text-xl font-bold text-white">
                         {s.n}
                       </span>
-                      <div>
+                      <div className="mt-5 w-full">
                         <h3 className="text-lg font-bold text-white">{s.title}</h3>
                         <p className="mt-1.5 text-sm leading-relaxed text-white/60">{s.text}</p>
                       </div>

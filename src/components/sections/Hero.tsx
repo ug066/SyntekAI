@@ -27,7 +27,7 @@ export default function Hero() {
           </div>
 
           <h1
-            className="animate-rise mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-[62px]"
+            className="animate-rise mt-6 text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-[62px]"
             style={{ animationDelay: "120ms" }}
           >
             Trade Smarter With{" "}

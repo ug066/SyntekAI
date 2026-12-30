@@ -16,7 +16,7 @@ export default function ThankYouPage() {
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand-600 text-white">
           <IconCheck className="h-8 w-8" />
         </span>
-        <h1 className="mt-8 text-4xl font-bold tracking-tight text-white sm:text-5xl">Thank You</h1>
+        <h1 className="mt-8 text-3xl font-bold tracking-tight text-white sm:text-5xl">Thank You</h1>
         <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-white/65">
           We have your details. Our team will contact you shortly to set up your account.
         </p>

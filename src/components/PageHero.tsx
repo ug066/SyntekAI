@@ -34,7 +34,7 @@ export default function PageHero({
             {eyebrow}
           </p>
           <h1
-            className="animate-rise mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl"
+            className="animate-rise mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl"
             style={{ animationDelay: "160ms" }}
           >
             {title}
