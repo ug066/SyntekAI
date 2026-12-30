@@ -185,7 +185,7 @@ export default function AiMarketAnalysisPage() {
           <div className="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2">
             {benefits.map((b, i) => (
               <Reveal key={b.title} delay={i * 90}>
-                <div className="flex items-start gap-6">
+                <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
                     <IconCheck className="h-5 w-5" />
                   </span>

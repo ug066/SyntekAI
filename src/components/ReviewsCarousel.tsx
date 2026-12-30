@@ -59,7 +59,7 @@ export default function ReviewsCarousel() {
       <div className="flex justify-center text-brand-600">
         <IconQuote className="h-16 w-16" />
       </div>
-      <div aria-live="polite" className="mt-6">
+      <div aria-live="polite" className="mt-6" role="tabpanel" id="review-panel" aria-labelledby={`review-tab-${index}`}>
         <div key={index} className="animate-rise">
           <p className="text-xl font-medium leading-relaxed text-white md:text-3xl md:leading-snug">
             &ldquo;{review.quote}&rdquo;
@@ -88,6 +88,10 @@ export default function ReviewsCarousel() {
             <button
               key={i}
               type="button"
+              role="tab"
+              id={`review-tab-${i}`}
+              aria-selected={i === index}
+              aria-controls="review-panel"
               onClick={() => setIndex(i)}
               aria-label={`Show review ${i + 1}`}
               className={`h-2 rounded-full transition-all duration-300 ${

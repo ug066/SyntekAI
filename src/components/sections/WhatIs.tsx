@@ -73,7 +73,7 @@ export default function WhatIs() {
                   <span className="absolute -left-8 top-9 h-0.5 w-8 bg-brand-600 sm:-left-12 sm:w-12" aria-hidden="true" />
                   <span className="pad absolute -left-[33px] top-[31px] !h-4 !w-4 sm:-left-[41px]" aria-hidden="true" />
                   <div className="chip-card group p-7 sm:p-8">
-                    <div className="flex items-start gap-6">
+                    <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
                       <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-brand-600 bg-brand-600/15 text-lg font-bold text-white transition-colors duration-300 group-hover:bg-brand-600">
                         {p.n}
                       </span>

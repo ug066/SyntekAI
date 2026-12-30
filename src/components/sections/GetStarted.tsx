@@ -35,6 +35,7 @@ export default function GetStarted() {
                   href="https://vectorai360.com/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Create Your Free Account with Vector AI 360"
                   className="btn-signal"
                 >
                   Create Your Free Account

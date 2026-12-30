@@ -41,7 +41,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Platform tools">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">Platform Tools</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/60">Platform Tools</p>
           <ul className="mt-5 space-y-3">
             {toolLinks.map((l) => (
               <li key={l.href}>
@@ -54,7 +54,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Quick links">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">Quick Links</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/60">Quick Links</p>
           <ul className="mt-5 space-y-3">
             {quickLinks.map((l) => (
               <li key={l.name}>
@@ -67,7 +67,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Legal">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">Legal</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/60">Legal</p>
           <ul className="mt-5 space-y-3">
             {legalLinks.map((l) => (
               <li key={l.href}>
@@ -82,8 +82,8 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-white/40">© 2026 Syntek AI. All rights reserved.</p>
-          <p className="max-w-2xl text-xs leading-relaxed text-white/40">
+          <p className="text-xs text-white/60">© 2026 Syntek AI. All rights reserved.</p>
+          <p className="max-w-2xl text-xs leading-relaxed text-white/60">
             Risk warning: trading involves substantial risk and you can lose part or all of your capital. Syntek AI
             tools provide information and educational content only, not financial advice. Past performance never
             guarantees future results.

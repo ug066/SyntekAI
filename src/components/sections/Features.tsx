@@ -82,7 +82,7 @@ export default function Features() {
               delay={Math.min((i % 3) * 80, 240)}
               className={i === features.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""}
             >
-              <Link href={f.href} className="chip-card group flex h-full flex-col p-7 sm:p-8">
+              <Link href={f.href} aria-label={`Explore ${f.title}`} className="chip-card group flex h-full flex-col p-7 sm:p-8">
                 <span className="grid h-12 w-12 place-items-center rounded-xl border border-brand-600 bg-brand-600/15 text-sm font-bold text-white transition-colors duration-300 group-hover:bg-brand-600">
                   {f.n}
                 </span>
