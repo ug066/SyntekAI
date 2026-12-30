@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="relative overflow-hidden bg-ink">
+    <section className="relative bg-ink">
       <div className="pcb-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="container-x relative grid gap-14 pb-24 pt-36 lg:grid-cols-[1fr_1.15fr] lg:gap-20 lg:pb-32 lg:pt-44">
         <div>

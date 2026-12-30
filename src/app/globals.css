@@ -209,23 +209,6 @@
 .iti-dark .iti {
   width: 100%;
 }
-
-/* country list: always dark, dial codes always visible, fits small screens */
-.iti__country-list,
-.iti-mobile .iti__country-list {
-  background: #000 !important;
-  border: 1px solid #1b6156 !important;
-  color: #fff !important;
-  max-width: min(320px, calc(100vw - 24px)) !important;
-}
-.iti__country-list .iti__dial-code,
-.iti-mobile .iti__country-list .iti__dial-code {
-  color: rgb(255 255 255 / 0.55) !important;
-}
-.iti__country.iti__highlight,
-.iti-mobile .iti__country.iti__highlight {
-  background: #1b6156 !important;
-}
 .iti-dark .iti__selected-flag {
   background: transparent !important;
   padding: 0 8px 0 0;
@@ -245,6 +228,10 @@
   color: #fff;
   max-width: 320px;
   white-space: normal;
+  /* compact scrollable dropdown below/above the field, not a full-screen panel */
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .iti-dark .iti__country.iti__highlight {
   background: #1b6156;
