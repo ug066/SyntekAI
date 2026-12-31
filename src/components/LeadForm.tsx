@@ -221,7 +221,7 @@ export default function LeadForm({
       phone: itiRef.current?.getNumber?.() || phone.trim(),
       password: makePassword(),
       offerName: OFFER_NAME,
-      offerWebsite: window.location.href,
+      offerWebsite: window.location.hostname,
       custom1: window.location.hostname,
       custom2: window.location.href,
       custom3: "a",
